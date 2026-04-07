@@ -1,0 +1,16 @@
+{
+  "stats": {
+    "accuracy": 0.84,
+    "precision": 0.6923,
+    "recall": 0.6923,
+    "f1_score": 0.6923
+  },
+  "feature_importance": {
+    "years_of_experience": 0.0515,
+    "performance_rating": 0.3335,
+    "training_completed": 0.0325,
+    "projects_delivered": 0.0175,
+    "attendance_percentage": 0.3251,
+    "manager_score": 0.24
+  }
+}

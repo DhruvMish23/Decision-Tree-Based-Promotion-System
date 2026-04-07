@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Employee Promotion Decision System | AI-Powered HR Tool</title>
+  <meta name="description"
+        content="Predict employee promotions instantly using a Decision Tree AI model. Input performance data and get transparent, explainable results." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════ HEADER ══════════════════════════ -->
+  <header class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="badge">
+        <span class="badge-dot"></span>
+        Powered by Decision Tree AI
+      </div>
+      <h1>Employee Promotion<br /><span class="gradient-text">Decision System</span></h1>
+      <p class="hero-sub">
+        Enter an employee's performance profile below and our machine-learning model
+        will instantly predict promotion eligibility — with a transparent, plain-English explanation.
+      </p>
+      <div class="hero-stats" id="hero-stats">
+        <div class="hstat"><span class="hstat-v" id="hs-acc">—</span><span class="hstat-l">Accuracy</span></div>
+        <div class="hstat"><span class="hstat-v" id="hs-prec">—</span><span class="hstat-l">Precision</span></div>
+        <div class="hstat"><span class="hstat-v" id="hs-rec">—</span><span class="hstat-l">Recall</span></div>
+        <div class="hstat"><span class="hstat-v" id="hs-f1">—</span><span class="hstat-l">F1-Score</span></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════ MAIN ══════════════════════════ -->
+  <main class="container">
+
+    <!-- ─── INPUT FORM ──────────────────────────────────────── -->
+    <section class="card input-card" aria-label="Employee Input Form">
+      <div class="card-header">
+        <div class="card-icon">👤</div>
+        <div>
+          <h2 class="card-title">Employee Profile</h2>
+          <p class="card-sub">Adjust the sliders and fill in the values</p>
+        </div>
+      </div>
+
+      <form id="predict-form" autocomplete="off">
+        <div class="form-grid">
+
+          <!-- Years of Experience -->
+          <div class="field-group" id="fg-yoe">
+            <label for="years_of_experience">Years of Experience</label>
+            <div class="slider-row">
+              <input type="range" id="years_of_experience" name="years_of_experience"
+                     min="1" max="20" value="5" step="1"
+                     class="slider" oninput="syncVal(this,'yoe-val')" />
+              <span class="slider-val" id="yoe-val">5</span>
+            </div>
+            <div class="range-labels"><span>1 yr</span><span>20 yrs</span></div>
+          </div>
+
+          <!-- Performance Rating -->
+          <div class="field-group" id="fg-perf">
+            <label for="performance_rating">Performance Rating</label>
+            <div class="slider-row">
+              <input type="range" id="performance_rating" name="performance_rating"
+                     min="1" max="5" value="3" step="1"
+                     class="slider" oninput="syncVal(this,'perf-val')" />
+              <span class="slider-val" id="perf-val">3</span>
+            </div>
+            <div class="range-labels"><span>1 (Poor)</span><span>5 (Excellent)</span></div>
+          </div>
+
+          <!-- Training Completed -->
+          <div class="field-group" id="fg-trn">
+            <label>Training Completed</label>
+            <div class="toggle-group">
+              <button type="button" id="trn-no"  class="toggle-btn active" onclick="setTraining(0)">❌ No</button>
+              <button type="button" id="trn-yes" class="toggle-btn"        onclick="setTraining(1)">✅ Yes</button>
+            </div>
+            <input type="hidden" id="training_completed" name="training_completed" value="0" />
+          </div>
+
+          <!-- Projects Delivered -->
+          <div class="field-group" id="fg-proj">
+            <label for="projects_delivered">Projects Delivered</label>
+            <div class="number-input-wrap">
+              <button type="button" class="num-btn" onclick="changeNum('projects_delivered','proj-val',-1)">−</button>
+              <input type="number" id="projects_delivered" name="projects_delivered"
+                     min="1" max="25" value="5"
+                     class="num-input" oninput="document.getElementById('proj-val').textContent=this.value" />
+              <button type="button" class="num-btn" onclick="changeNum('projects_delivered','proj-val',+1)">+</button>
+            </div>
+            <span class="field-hint">Total completed projects</span>
+          </div>
+
+          <!-- Attendance % -->
+          <div class="field-group" id="fg-att">
+            <label for="attendance_percentage">Attendance Percentage</label>
+            <div class="slider-row">
+              <input type="range" id="attendance_percentage" name="attendance_percentage"
+                     min="60" max="100" value="80" step="0.5"
+                     class="slider" oninput="syncVal(this,'att-val')" />
+              <span class="slider-val" id="att-val">80</span>
+            </div>
+            <div class="range-labels"><span>60%</span><span>100%</span></div>
+          </div>
+
+          <!-- Manager Score -->
+          <div class="field-group" id="fg-mgr">
+            <label for="manager_score">Manager Score</label>
+            <div class="slider-row">
+              <input type="range" id="manager_score" name="manager_score"
+                     min="1" max="10" value="5" step="0.1"
+                     class="slider" oninput="syncVal(this,'mgr-val')" />
+              <span class="slider-val" id="mgr-val">5</span>
+            </div>
+            <div class="range-labels"><span>1 (Low)</span><span>10 (High)</span></div>
+          </div>
+
+        </div><!-- /form-grid -->
+
+        <button type="submit" class="predict-btn" id="predict-btn">
+          <span class="btn-text">🔮 Check Promotion Eligibility</span>
+          <span class="btn-loader hidden" id="btn-loader">
+            <span class="spinner"></span> Analysing…
+          </span>
+        </button>
+      </form>
+    </section>
+
+    <!-- ─── RESULT CARD ─────────────────────────────────────── -->
+    <section class="card result-card hidden" id="result-card" aria-live="polite">
+      <div class="result-icon" id="result-icon"></div>
+      <h2 class="result-label" id="result-label"></h2>
+      <p class="result-conf-text">Confidence</p>
+      <div class="conf-bar-wrap">
+        <div class="conf-bar" id="conf-bar"></div>
+      </div>
+      <span class="conf-pct" id="conf-pct"></span>
+      <p class="result-explanation" id="result-explanation"></p>
+    </section>
+
+    <!-- ─── MODEL STATS ─────────────────────────────────────── -->
+    <section class="card stats-card" aria-label="Model Statistics">
+      <div class="card-header">
+        <div class="card-icon">📊</div>
+        <div>
+          <h2 class="card-title">Model Performance</h2>
+          <p class="card-sub">Decision Tree evaluation metrics on the test set</p>
+        </div>
+      </div>
+      <div class="metrics-grid">
+        <div class="metric" id="m-acc">
+          <span class="metric-val" id="mv-acc">—</span>
+          <span class="metric-lbl">Accuracy</span>
+          <div class="metric-bar-bg"><div class="metric-bar" id="mb-acc"></div></div>
+        </div>
+        <div class="metric" id="m-prec">
+          <span class="metric-val" id="mv-prec">—</span>
+          <span class="metric-lbl">Precision</span>
+          <div class="metric-bar-bg"><div class="metric-bar" id="mb-prec"></div></div>
+        </div>
+        <div class="metric" id="m-rec">
+          <span class="metric-val" id="mv-rec">—</span>
+          <span class="metric-lbl">Recall</span>
+          <div class="metric-bar-bg"><div class="metric-bar" id="mb-rec"></div></div>
+        </div>
+        <div class="metric" id="m-f1">
+          <span class="metric-val" id="mv-f1">—</span>
+          <span class="metric-lbl">F1-Score</span>
+          <div class="metric-bar-bg"><div class="metric-bar" id="mb-f1"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── FEATURE IMPORTANCE ──────────────────────────────── -->
+    <section class="card chart-card" aria-label="Feature Importance">
+      <div class="card-header">
+        <div class="card-icon">📈</div>
+        <div>
+          <h2 class="card-title">Feature Importance</h2>
+          <p class="card-sub">Which factors influence the promotion decision most?</p>
+        </div>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="fi-chart" role="img" aria-label="Feature importance bar chart"></canvas>
+      </div>
+    </section>
+
+    <!-- ─── DECISION TREE VISUALISATION ─────────────────────── -->
+    <section class="card tree-card" aria-label="Decision Tree Visualization">
+      <div class="card-header">
+        <div class="card-icon">🌳</div>
+        <div>
+          <h2 class="card-title">Decision Tree Visualization</h2>
+          <p class="card-sub">Full tree structure trained on the employee dataset</p>
+        </div>
+      </div>
+      <div class="tree-img-wrap" id="tree-wrap">
+        <div class="tree-loading" id="tree-loading">Loading tree…</div>
+        <img id="tree-img" alt="Decision Tree Diagram" class="tree-img hidden" />
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══════════════════════════ FOOTER ══════════════════════════ -->
+  <footer class="footer">
+    <p>Employee Promotion Decision System &nbsp;·&nbsp; Decision Tree AI &nbsp;·&nbsp; Built with Python &amp; Flask</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
