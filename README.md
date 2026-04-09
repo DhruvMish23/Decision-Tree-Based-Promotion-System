@@ -1,115 +1,62 @@
-# 🤖 Employee Promotion Decision System
+🤖 AI-ALL-PRACTICALS
 
-A complete **full-stack AI system** that predicts employee promotions using a **Decision Tree Classifier** — with a Python/Flask backend and a modern HTML/CSS/JS frontend.
+This repository contains Artificial Intelligence practical programs implemented in Python.
+The programs demonstrate fundamental AI algorithms and techniques commonly taught in Artificial Intelligence laboratory courses.
 
----
+The purpose of this repository is to help students understand AI concepts through simple and practical Python implementations.
 
-## 📁 Project Structure
+📚 About the Repository
 
-```
-promotion-system/
-├── backend/
-│   ├── app.py            # Flask REST API
-│   ├── train_model.py    # Dataset generation + model training
-│   ├── model.pkl         # Saved trained model (auto-generated)
-│   ├── model_stats.json  # Evaluation metrics (auto-generated)
-│   ├── static/           # Generated chart images
-│   └── requirements.txt
-├── frontend/
-│   ├── index.html
-│   ├── style.css
-│   └── script.js
-└── README.md
-```
+Artificial Intelligence (AI) focuses on building intelligent systems that can solve problems, make decisions, and simulate human intelligence.
 
----
+This repository includes implementations of important AI algorithms such as:
 
-## 🚀 Quick Start
+Search Algorithms
 
-### 1. Install Python dependencies
+Path Finding Algorithms
 
-```bash
-cd promotion-system/backend
-pip install -r requirements.txt
-```
+Problem Solving Techniques
 
-### 2. Train the model
+Knowledge Representation
 
-```bash
-python train_model.py
-```
+Basic AI Applications
 
-This generates:
-- `model.pkl` – trained Decision Tree
-- `model_stats.json` – accuracy, precision, recall, F1
-- `static/tree.png` – decision tree visualisation
-- `static/feature_importance.png` – feature bar chart
+All programs are written in Python for simplicity and easy understanding.
 
-### 3. Start the Flask API
+🐍 Programming Language Used
 
-```bash
-python app.py
-```
+Python 3
 
-Server starts at: **http://localhost:5050**
+Libraries used (depending on program):
 
-### 4. Open the frontend
+math
 
-Open `frontend/index.html` in your browser (double-click or use a live-server extension).
+heapq
 
----
+random
 
-## 🔌 API Endpoints
+collections
 
-| Method | Endpoint              | Description                            |
-|--------|-----------------------|----------------------------------------|
-| POST   | `/predict`            | Predict promotion + explanation        |
-| GET    | `/tree-visual`        | Decision tree as base64 PNG            |
-| GET    | `/feature-importance` | Feature importance scores JSON         |
-| GET    | `/model-stats`        | Accuracy, Precision, Recall, F1        |
-| GET    | `/health`             | API health check                       |
+These are standard Python libraries, so no extra installation is required.
 
-### Example POST /predict
+📖 Educational Purpose
 
-```json
-{
-  "years_of_experience": 7,
-  "performance_rating": 4,
-  "training_completed": 1,
-  "projects_delivered": 8,
-  "attendance_percentage": 90.5,
-  "manager_score": 8.2
-}
-```
+This repository is created for academic and laboratory learning purposes for students studying:
 
-Response:
-```json
-{
-  "promoted": 1,
-  "label": "Promoted",
-  "confidence": 92.3,
-  "explanation": "Promoted ✅ — because performance rating is 4 (≥ 4), and delivered 8 projects (≥ 6), ..."
-}
-```
+Artificial Intelligence
 
----
+Computer Science
 
-## 🧠 Model Details
+Data Science
 
-- **Algorithm**: `sklearn.tree.DecisionTreeClassifier`
-- **max_depth**: 5
-- **Dataset**: 250 synthetic employee records
-- **Train/Test split**: 80/20
-- **Features**: years_of_experience, performance_rating, training_completed, projects_delivered, attendance_percentage, manager_score
-- **Target**: promoted (0 = No, 1 = Yes)
+Machine Learning basics
 
----
+👨‍💻 Author
 
-## 🛠 Tech Stack
+Aman Pandey
+B.Tech – Computer Science Engineering
 
-| Layer    | Technology                          |
-|----------|-------------------------------------|
-| Backend  | Python, Flask, scikit-learn, pandas |
-| Frontend | HTML5, Vanilla CSS, JavaScript      |
-| Charts   | Chart.js (CDN)                      |
-| Model IO | joblib                              |
+GitHub:
+https://github.com/Amancs23049
+
+⭐ If you find this repository helpful, consider giving it a star.
